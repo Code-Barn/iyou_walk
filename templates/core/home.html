@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}iyou_walk — Walk Beacon Mesh{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h2>Hyper-local coordination for pedestrians &amp; dog owners.</h2>
+  <p>Sovereign. Zero PII. Web-of-Trust gated.</p>
+  <div class="hero__actions">
+    <a href="{% url 'strides:beacon_list' %}" class="btn btn--primary">View Active Beacons</a>
+  </div>
+</section>
+{% endblock %}

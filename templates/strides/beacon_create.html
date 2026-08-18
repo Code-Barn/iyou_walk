@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Broadcast Stride — iyou_walk{% endblock %}
+
+{% block content %}
+<section class="create-form">
+  <h2>Broadcast a Stride</h2>
+  <p class="create-form__subtitle">
+    Drop a beacon for your local mesh. Your DID is your identity.
+  </p>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+
+    {% if form.errors %}
+      <div class="form-errors">
+        {% for field, errors in form.errors.items %}
+          {% for error in errors %}
+            <p class="form-error">{{ field }}: {{ error }}</p>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="id_title" class="form-label">Stride Title</label>
+      {{ form.title }}
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_stride_type" class="form-label">Stride Type</label>
+        {{ form.stride_type }}
+      </div>
+      <div class="form-group">
+        <label for="id_pace_category" class="form-label">Pace</label>
+        {{ form.pace_category }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="id_description" class="form-label">Description</label>
+      {{ form.description }}
+    </div>
+
+    <div class="form-group">
+      <label for="id_meetup_anchor" class="form-label">Meetup Anchor</label>
+      {{ form.meetup_anchor }}
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_scheduled_time" class="form-label">Scheduled Time</label>
+        {{ form.scheduled_time }}
+      </div>
+      <div class="form-group">
+        <label for="id_duration_minutes" class="form-label">Duration (min)</label>
+        {{ form.duration_minutes }}
+      </div>
+    </div>
+
+    <div class="form-group form-group--checkbox">
+      <label for="id_dog_friendly" class="form-label">
+        {{ form.dog_friendly }} Dog Friendly
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="id_dog_traits" class="form-label">Dog Traits (JSON)</label>
+      {{ form.dog_traits }}
+    </div>
+
+    <div class="form-actions">
+      <a href="{% url 'strides:beacon_list' %}" class="btn btn--ghost">Cancel</a>
+      <button type="submit" class="btn btn--primary">Broadcast Stride</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

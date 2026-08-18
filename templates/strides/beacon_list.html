@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Active Beacons — iyou_walk{% endblock %}
+
+{% block content %}
+<section class="beacon-feed">
+  <div class="beacon-feed__header">
+    <h2>Active Walking Beacons</h2>
+    {% if request.GET.type or request.GET.pace %}
+      <a href="{% url 'strides:beacon_list' %}" class="btn btn--ghost btn--sm">Clear Filters</a>
+    {% endif %}
+  </div>
+
+  {% if beacons %}
+    <div class="beacon-grid">
+      {% for beacon in beacons %}
+        <article class="card">
+          <div class="card__header">
+            <span class="card__badge card__badge--{{ beacon.stride_type|lower }}">
+              {{ beacon.get_stride_type_display }}
+            </span>
+            <span class="card__pace">{{ beacon.get_pace_category_display }}</span>
+          </div>
+          <h3 class="card__title">{{ beacon.title }}</h3>
+          {% if beacon.description %}
+            <p class="card__desc">{{ beacon.description }}</p>
+          {% endif %}
+          {% if beacon.meetup_anchor %}
+            <p class="card__anchor">&#x1F4CD; {{ beacon.meetup_anchor }}</p>
+          {% endif %}
+          <p class="card__host">
+            &#x1F511; {{ beacon.host.username|truncatechars:24 }}
+          </p>
+          <div class="card__meta">
+            {% if beacon.dog_friendly %}
+              <span class="card__tag card__tag--dog">&#x1F43E; Dog Friendly</span>
+              {% if beacon.dog_traits %}
+                {% for key, val in beacon.dog_traits.items %}
+                  <span class="card__trait">{{ key }}: {{ val }}</span>
+                {% endfor %}
+              {% endif %}
+            {% endif %}
+            {% if beacon.scheduled_time %}
+              <time class="card__time" datetime="{{ beacon.scheduled_time|date:'c' }}">
+                {{ beacon.scheduled_time|date:"D, M j g:i A" }}
+              </time>
+            {% endif %}
+            {% if beacon.geographic_scope %}
+              <span class="card__scope">{{ beacon.geographic_scope }}</span>
+            {% endif %}
+          </div>
+          <div class="card__actions">
+            <a href="https://chat.iyou.me/room?topic=walk-{{ beacon.pk }}"
+               class="btn btn--accent btn--sm"
+               target="_blank"
+               rel="noopener">
+              Join Stride / Coordinate
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No active beacons right now.</p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'strides:beacon_create' %}" class="btn btn--primary">
+          + Broadcast the First Stride
+        </a>
+      {% else %}
+        <a href="{% url 'oidc_authentication_init' %}" class="btn btn--primary">
+          Login to Broadcast
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

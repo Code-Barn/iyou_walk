@@ -1,0 +1,41 @@
+{% load static %}
+<nav class="app-nav" aria-label="Main navigation">
+  <div class="app-nav__inner">
+    <div class="app-nav__filters">
+      <a href="{% url 'strides:beacon_list' %}"
+         class="app-nav__link {% if not request.GET.type and not request.GET.pace %}app-nav__link--active{% endif %}">
+        All Strides
+      </a>
+      <a href="{% url 'strides:beacon_list' %}?type=PACK"
+         class="app-nav__link {% if request.GET.type == 'PACK' %}app-nav__link--active{% endif %}">
+        &#x1F43E; Paws &amp; Pack
+      </a>
+      <a href="{% url 'strides:beacon_list' %}?type=SAFE"
+         class="app-nav__link {% if request.GET.type == 'SAFE' %}app-nav__link--active{% endif %}">
+        &#x1F6E1;&#xFE0F; Safe Stride
+      </a>
+      <a href="{% url 'strides:beacon_list' %}?type=CASUAL"
+         class="app-nav__link {% if request.GET.type == 'CASUAL' %}app-nav__link--active{% endif %}">
+        &#x2615; Social Loops
+      </a>
+      <a href="{% url 'strides:beacon_list' %}?type=TRAIL"
+         class="app-nav__link {% if request.GET.type == 'TRAIL' %}app-nav__link--active{% endif %}">
+        &#x1F332; Nature Trails
+      </a>
+    </div>
+    <div class="app-nav__actions">
+      <span class="geo-chip">
+        &#x1F4CD; {% if request.geographic_scope %}{{ request.geographic_scope }}{% else %}Global / Root Scope{% endif %}
+      </span>
+      {% if user.is_authenticated %}
+        <a href="{% url 'strides:beacon_create' %}" class="btn btn--primary btn--sm">
+          + Broadcast Stride
+        </a>
+      {% else %}
+        <a href="{% url 'oidc_authentication_init' %}" class="btn btn--ghost btn--sm">
+          + Broadcast Stride
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
