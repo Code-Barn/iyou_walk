@@ -1,13 +1,28 @@
 {% extends "base.html" %}
 
-{% block title %}iyou_walk — Walk Beacon Mesh{% endblock %}
+{% block title %}iyou_walk — Hyper-local Pedestrian &amp; Dog Walking Mesh{% endblock %}
 
 {% block content %}
-<section class="hero">
-  <h2>Hyper-local coordination for pedestrians &amp; dog owners.</h2>
-  <p>Sovereign. Zero PII. Web-of-Trust gated.</p>
-  <div class="hero__actions">
-    <a href="{% url 'strides:beacon_list' %}" class="btn btn--primary">View Active Beacons</a>
+<div class="max-w-4xl mx-auto text-center py-16 px-4">
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 font-mono text-xs mb-6">
+    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+    Sovereign Pedestrian Coordination
   </div>
-</section>
+  <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+    Hyper-local coordination for pedestrians &amp; dog owners.
+  </h1>
+  <p class="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
+    Sovereign. Zero PII. Web-of-Trust vetted walking companions and dog socialization packs in your neighborhood.
+  </p>
+  <div class="mt-8 flex justify-center gap-4">
+    <a href="{% url 'strides:beacon_list' %}"
+       class="px-6 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-semibold shadow-lg shadow-green-900/30 transition-all">
+      View Active Beacons
+    </a>
+    <a href="{% url 'strides:beacon_create' %}"
+       class="px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-800/60 text-slate-200 font-medium transition-all">
+      Broadcast Stride
+    </a>
+  </div>
+</div>
 {% endblock %}

@@ -1,41 +1,37 @@
-{% load static %}
-<nav class="app-nav" aria-label="Main navigation">
-  <div class="app-nav__inner">
-    <div class="app-nav__filters">
+<div class="bg-slate-900/90 border-b border-slate-800 backdrop-blur sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 text-xs font-mono">
       <a href="{% url 'strides:beacon_list' %}"
-         class="app-nav__link {% if not request.GET.type and not request.GET.pace %}app-nav__link--active{% endif %}">
+         class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:border-green-500 transition-colors">
         All Strides
       </a>
       <a href="{% url 'strides:beacon_list' %}?type=PACK"
-         class="app-nav__link {% if request.GET.type == 'PACK' %}app-nav__link--active{% endif %}">
+         class="px-3 py-1.5 rounded-lg border border-slate-700/60 bg-slate-800/40 text-slate-300 hover:text-white hover:border-green-500 transition-colors">
         &#x1F43E; Paws &amp; Pack
       </a>
       <a href="{% url 'strides:beacon_list' %}?type=SAFE"
-         class="app-nav__link {% if request.GET.type == 'SAFE' %}app-nav__link--active{% endif %}">
+         class="px-3 py-1.5 rounded-lg border border-slate-700/60 bg-slate-800/40 text-slate-300 hover:text-white hover:border-green-500 transition-colors">
         &#x1F6E1;&#xFE0F; Safe Stride
       </a>
       <a href="{% url 'strides:beacon_list' %}?type=CASUAL"
-         class="app-nav__link {% if request.GET.type == 'CASUAL' %}app-nav__link--active{% endif %}">
+         class="px-3 py-1.5 rounded-lg border border-slate-700/60 bg-slate-800/40 text-slate-300 hover:text-white hover:border-green-500 transition-colors">
         &#x2615; Social Loops
       </a>
       <a href="{% url 'strides:beacon_list' %}?type=TRAIL"
-         class="app-nav__link {% if request.GET.type == 'TRAIL' %}app-nav__link--active{% endif %}">
+         class="px-3 py-1.5 rounded-lg border border-slate-700/60 bg-slate-800/40 text-slate-300 hover:text-white hover:border-green-500 transition-colors">
         &#x1F332; Nature Trails
       </a>
     </div>
-    <div class="app-nav__actions">
-      <span class="geo-chip">
-        &#x1F4CD; {% if request.geographic_scope %}{{ request.geographic_scope }}{% else %}Global / Root Scope{% endif %}
+
+    <div class="flex items-center gap-3 font-mono text-xs">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700 text-slate-400">
+        &#x1F4CD;
+        <span class="text-green-400">{{ request.geographic_scope|default:"Global / Root Scope" }}</span>
       </span>
-      {% if user.is_authenticated %}
-        <a href="{% url 'strides:beacon_create' %}" class="btn btn--primary btn--sm">
-          + Broadcast Stride
-        </a>
-      {% else %}
-        <a href="{% url 'oidc_authentication_init' %}" class="btn btn--ghost btn--sm">
-          + Broadcast Stride
-        </a>
-      {% endif %}
+      <a href="{% url 'strides:beacon_create' %}"
+         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white font-medium shadow-sm transition-colors">
+        + Broadcast Stride
+      </a>
     </div>
   </div>
-</nav>
+</div>

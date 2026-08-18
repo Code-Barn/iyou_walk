@@ -1,19 +1,23 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}iyou_walk{% endblock %}</title>
+  <title>{% block title %}iyou_walk — Sovereign Pedestrian Mesh{% endblock %}</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  {% include "includes/_tailwind_safe_init.html" %}
+
+  {% load static %}
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="bg-[#0B0F19] text-slate-100 min-h-screen flex flex-col font-sans antialiased">
   {% include "includes/_ecosystem_bar.html" %}
   {% include "includes/_standard_header.html" %}
   {% include "includes/_nav.html" %}
 
-  <main class="container" role="main">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6" role="main">
     {% block content %}{% endblock %}
   </main>
 
